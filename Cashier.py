@@ -1,7 +1,7 @@
 class Cashier:
     """Клас, що описує працівника каси."""
 
-    def init(self, cashier_id: int, name: str, scan_speed: float, shift_hours: tuple[int, int]):
+    def __init__(self, cashier_id: int, name: str, scan_speed: float, shift_hours: tuple[int, int]):
         # 5 властивостей
         self.cashier_id = cashier_id
         self.name = name

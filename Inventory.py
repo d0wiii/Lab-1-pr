@@ -1,7 +1,7 @@
 class Inventory:
     """Клас для обліку товарів на складі супермаркету."""
 
-    def init(self):
+    def __init__(self):
         self.stock = {}  # Dict: {barcode: {'product': Product, 'quantity': int}}
         self.low_stock_alerts = set()  
         self.min_threshold = 5

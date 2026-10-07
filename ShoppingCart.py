@@ -1,7 +1,7 @@
 class ShoppingCart:
     """Клас, що відповідає за кошик або візок у супермаркеті."""
 
-    def init(self, capacity: int = 20):
+    def __init__(self, capacity: int = 20):
         self.capacity = capacity
         self.items = []  
         self.item_counts = {}  
