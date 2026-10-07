@@ -41,6 +41,6 @@ class ShoppingCart:
         print("🗑 Кошик очищено.")
 
 
-if name == "main":
+if __name__ == "__main__":
     cart = ShoppingCart(capacity=5)
     print("Кошик створено з місткістю:", cart.capacity)
