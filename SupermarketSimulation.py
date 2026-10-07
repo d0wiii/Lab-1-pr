@@ -1,7 +1,7 @@
 class SupermarketSimulation:
     """Головний клас, який запускає симуляцію роботи супермаркету."""
 
-    def init(self, name: str, working_hours: tuple[int, int]):
+    def __init__(self, name: str, working_hours: tuple[int, int]):
         # 5 властивостей
         self.name = name
         self.working_hours = working_hours  # Tuple: (година_відкриття, година_закриття)
