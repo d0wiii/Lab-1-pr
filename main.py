@@ -11,12 +11,31 @@ from Inventory import Inventory
 def run_simulation():
     print("=== ЗАПУСК СИМУЛЯЦІЇ СУПЕРМАРКЕТУ ===\n")
 
-    
-    apple = Product(name="Яблуко", price=15.0)
-    bread = Product(name="Хліб", price=25.0)
+    apple = Product(
+        name="Яблуко",
+        price=15.0,
+        barcode="123456",
+        category="Фрукти",
+        dimensions="10x10x10",
+        nutritional_info="52 ккал"
+    )
 
-    
-    customer = Customer(name="Олексій", money=500)
+    bread = Product(
+        name="Хліб",
+        price=25.0,
+        barcode="654321",
+        category="Випічка",
+        dimensions="20x10x10",
+        nutritional_info="250 ккал"
+    )
+
+    customer = Customer(
+        customer_id=1,
+        name="Олексій",
+        budget=500,
+        shopping_list=["Яблуко", "Хліб"],
+        favorite_categories=["Фрукти", "Випічка"]
+    )
     cart = ShoppingCart()
 
     
