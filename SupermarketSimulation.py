@@ -39,7 +39,7 @@ class SupermarketSimulation:
         print(f"Загальна выручка: {self.total_revenue:.2f} грн")
 
 
-if name == "main":
+if __name__ == "__main__":
     sim = SupermarketSimulation("Сільпо", (8, 22))
     sim.run_simulation_step(10)
     sim.print_summary()
