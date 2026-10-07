@@ -22,7 +22,7 @@ class Cashier:
             return 0.0
         return item_count / self.scan_speed
 
-    def register_served_customer(() -> None:
+    def register_served_customer() -> None:
         """Фіксує обслуговування покупця."""
         self.served_customers_count += 1
         print(f"👤 Касир {self.name} обслугував(ла) покупця. Всього: {self.served_customers_count}")
