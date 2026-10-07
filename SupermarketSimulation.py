@@ -31,12 +31,12 @@ class SupermarketSimulation:
                     self.customers_processed += 1
                     self.total_revenue += receipt.get('total', 0.0)
 
-    def print_summary() -> None:
+    def print_summary(self) -> None:
         """Виводить підсумковий звіт за день."""
         print("\n--- 📊 ЗВІТ СИМУЛЯЦІЇ ---")
         print(f"Магазин: {self.name}")
         print(f"Обслуговувано покупців: {self.customers_processed}")
-        print(f"Загальна выручка: {self.total_revenue:.2f} грн")
+        print(f"Загальний виторг: {self.total_revenue:.2f} грн")
 
 
 if __name__ == "__main__":

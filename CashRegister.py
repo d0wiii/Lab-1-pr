@@ -1,7 +1,7 @@
 class CashRegister:
     """Клас, що відповідає за розрахунок покупців."""
 
-    def init(self, register_id: int, cashier=None):
+    def __init__(self, register_id: int, cashier=None):
         # 5 властивостей
         self.register_id = register_id
         self.cashier = cashier
@@ -17,7 +17,7 @@ class CashRegister:
         else:
             print(f"⛔️ Каса №{self.register_id} зачинена!")
 
-    def process_checkout() -> dict:
+    def process_checkout(self) -> dict:
         """Обслуговує першого покупця в черзі та друкує чек."""
         if not self.queue:  # conditional (if)
             print(f"📭 Черга до каси №{self.register_id} порожня.")
@@ -45,7 +45,6 @@ class CashRegister:
         else:
             print(f"❌ Транзакція скасована для {getattr(customer, 'name', 'Гість')}")
             return {}
-
 
 if __name__ == "__main__":
     reg = CashRegister(register_id=1)
