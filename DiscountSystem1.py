@@ -30,6 +30,6 @@ class DiscountSystem:
         return self.loyalty_points[customer_id]
 
 
-if name == "main":
+if __name__ == "__main__":
     ds = DiscountSystem()
     print("Доступні промокоди:", list(ds.promo_codes.keys()))
