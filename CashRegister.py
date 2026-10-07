@@ -47,6 +47,6 @@ class CashRegister:
             return {}
 
 
-if name == "main":
+if __name__ == "__main__":
     reg = CashRegister(register_id=1)
     print(f"Каса №{reg.register_id} готова до роботи.")
