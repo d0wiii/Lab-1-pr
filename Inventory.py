@@ -20,7 +20,7 @@ class Inventory:
 
         print(f"📦 Склад: додано {quantity} шт. товару '{getattr(product, 'name', 'Товар')}'")
 
-    def check_and_update_alerts(() -> set:
+    def check_and_update_alerts() -> set:
         """Перевіряє за залишки товарів і наповнює set сповіщень."""
        
         for barcode, data in self.stock.items():
@@ -29,6 +29,6 @@ class Inventory:
         return self.low_stock_alerts
 
 
-if name == "main":
+if __name__ == "__main__":
     inv = Inventory()
     print("Облік складу ініціалізовано. Порогове значення:", inv.min_threshold)

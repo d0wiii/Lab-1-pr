@@ -28,6 +28,6 @@ class Cashier:
         print(f"👤 Касир {self.name} обслугував(ла) покупця. Всього: {self.served_customers_count}")
 
 
-if name == "main":
+if __name__ == "__main__":
     cashier = Cashier(cashier_id=101, name="Марія", scan_speed=15.0, shift_hours=(8, 16))
     print(f"Касир {cashier.name} працює о 10:00? {cashier.is_on_shift(10)}")
