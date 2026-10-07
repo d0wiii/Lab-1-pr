@@ -15,7 +15,7 @@ class Customer:
         """Метод 1: Додає товар у кошик."""
         self.cart.append(product)
         
-        # Перевірка (if) чи товар з улюбленої категорії (set)
+        
         if product.category in self.favorite_categories:
             print(f"🌟 {self.name} дуже радий(а) додати улюблений товар: {product.name}")
         else:
@@ -23,9 +23,8 @@ class Customer:
 
     def remove_from_cart(self, product_name: str) -> bool:
         """Метод 2: Видаляє товар з кошика за назвою."""
-        # Цикл (for) для пошуку товару у кошику
         for product in self.cart:
-            if product.name == product_name:  # Умова (if)
+            if product.name == product_name:  
                 self.cart.remove(product)
                 print(f"❌ {self.name} прибрав(ла) з кошика: {product_name}")
                 return True
@@ -35,14 +34,13 @@ class Customer:
     def get_cart_total(self) -> float:
         """Метод 3: Підраховує загальну вартість товарів у кошику."""
         total = 0.0
-        # Цикл (for) по списку (list)
         for product in self.cart:
             total += product.price
         return total
 
     def pay(self, amount: float) -> bool:
         """Метод 4: Здійснює оплату."""
-        if self.budget >= amount:  # Умова (if)
+        if self.budget >= amount:  
             self.budget -= amount
             print(f"💳 {self.name} успішно сплатив(ла) {amount:.2f} грн. Залишок: {self.budget:.2f} грн")
             return True
@@ -52,9 +50,8 @@ class Customer:
 
     def __repr__(self) -> str:
         return f"Customer(id={self.customer_id}, name='{self.name}', budget={self.budget})"
-
+# class test
 if __name__ == "__main__":
-    # Усі ці рядки повинні мати відступ 4 пробіли!
     test_customer = Customer(
         customer_id=1, 
         name="Олексій", 
