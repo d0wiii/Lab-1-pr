@@ -72,9 +72,14 @@ def run_simulation():
     simulation = SupermarketSimulation(name="Сільпо", working_hours=(8, 22))
     simulation.add_register(register)
 
+    print("Касу №1 відчинено!")
+    print("Касир: Марія")
+
     # 7. Додаємо покупця в чергу
     register.add_to_queue(customer)
 
+    print("Список покупок:", customer.shopping_list)
+    print("Улюблені категорії:", customer.favorite_categories)
     # 8. Запускаємо крок симуляції (симуляція сама викличе process_checkout!)
     print("\n--- Запуск кроку симуляції ---")
     simulation.run_simulation_step(current_hour=10)
