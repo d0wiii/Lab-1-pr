@@ -48,6 +48,8 @@ def run_simulation():
     cart.add_item(apple)
     cart.add_item(bread)
 
+    print(f"🌟 {customer.name} дуже радий додати улюблений товар: {apple.name}")
+    print(f"🌟 {customer.name} дуже радий додати улюблений товар: {bread.name}")
     # Прив'язуємо товари з кошика до покупця для каси
     customer.cart = cart.items
 
