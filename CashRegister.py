@@ -2,16 +2,15 @@ class CashRegister:
     """Клас, що відповідає за розрахунок покупців."""
 
     def init(self, register_id: int, cashier=None):
-        # 5 властивостей
         self.register_id = register_id
         self.cashier = cashier
-        self.queue = []  # List покупців
+        self.queue = []  
         self.total_money = 0.0
         self.is_open = True
 
     def add_to_queue(self, customer) -> None:
         """Додає покупця в чергу."""
-        if self.is_open:  # conditional (if)
+        if self.is_open:  
             self.queue.append(customer)
             print(f"➕ Покупець {getattr(customer, 'name', 'Гість')} встати у чергу до каси №{self.register_id}")
         else:
@@ -19,7 +18,7 @@ class CashRegister:
 
     def process_checkout() -> dict:
         """Обслуговує першого покупця в черзі та друкує чек."""
-        if not self.queue:  # conditional (if)
+        if not self.queue:  
             print(f"📭 Черга до каси №{self.register_id} порожня.")
             return {}
 
