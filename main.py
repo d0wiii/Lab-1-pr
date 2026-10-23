@@ -11,7 +11,7 @@ from SupermarketSimulation import SupermarketSimulation
 def run_simulation():
     print("=== 🛒 ЗАПУСК ІНТЕРАКТИВНОЇ СИМУЛЯЦІЇ СУПЕРМАРКЕТУ ===\n")
 
-    # 1. Створюємо загальний каталог доступних товарів у магазині
+    
     catalog = {
         "Фрукти": [
             Product(
