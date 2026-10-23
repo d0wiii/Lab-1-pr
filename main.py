@@ -48,6 +48,24 @@ def run_simulation():
                 dimensions=(10.0, 10.0, 10.0),
                 nutritional_info={"proteins": 6.0, "fats": 3.0, "carbs": 40.0}
             )
+        ],
+        "Напої": [
+            Product(
+                barcode="4820006767671",
+                name="Pepsi",
+                price=50.0,
+                category="Напої",
+                dimensions=(20.0, 10.0, 10.0),
+                nutritional_info={"proteins": 8.0, "fats": 10.0, "carbs": 100.0}
+            ),
+            Product(
+                barcode="4820006767672",
+                name="Вишневий сік",
+                price=100.0,
+                category="Напої",
+                dimensions=(20.0, 10.0, 10.0),
+                nutritional_info={"proteins": 8.0, "fats": 5.0, "carbs": 90.0}
+            )
         ]
     }
 
