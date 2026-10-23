@@ -69,7 +69,7 @@ def run_simulation():
         ]
     }
 
-    # 2. Додаємо товари на склад (Inventory)
+   
     inventory = Inventory()
     for category_products in catalog.values():
         for product in category_products:
