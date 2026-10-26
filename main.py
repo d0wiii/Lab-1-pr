@@ -137,13 +137,24 @@ def run_simulation():
         print("\n Кошик порожній. Покупець пішов додому без покупок.")
         return
 
-    # 5. Застосовуємо систему знижок (DiscountSystem)
     discount_system = DiscountSystem()
     current_total = cart.calculate_total()
     print(f"\nСума в кошику до знижки: {current_total:.2f} грн")
 
-    # Перевіряємо промокод
-    discounted_total = discount_system.apply_promo_code("SUMMER2026", current_total)
+    
+    promo_code = "SUMMER2026"
+    if promo_code in discount_system.promo_codes:
+        discount_percent = discount_system.promo_codes[promo_code]
+        print(f"🎉 Застосовано промокод '{promo_code}' (-{discount_percent}%)")
+        
+        discounted_items = set()
+        for item in cart.items:
+            if item not in discounted_items:
+                item.apply_discount(discount_percent)
+                discounted_items.add(item)
+            
+    discounted_total = cart.calculate_total()
+    print(f"Сума в кошику після знижки: {discounted_total:.2f} грн")
 
     # 6. Створюємо касира та касу
     cashier = Cashier(
