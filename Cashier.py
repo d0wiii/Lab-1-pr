@@ -4,8 +4,8 @@ from Person import Person
 class Cashier(Person):
     """Клас, що описує працівника каси (успадковується від Person)."""
 
-    def init(self, cashier_id: int, name: str, scan_speed: float, shift_hours: tuple[int, int]):
-        super().init(person_id=cashier_id, name=name)  # виклик конструктора батька
+    def __init__(self, cashier_id: int, name: str, scan_speed: float, shift_hours: tuple[int, int]):
+        super().__init__(person_id=cashier_id, name=name)  # виклик конструктора батька
         self.__scan_speed = scan_speed  # приватний атрибут (private)
         self._shift_hours = shift_hours
         self.__served_customers_count = 0
