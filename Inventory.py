@@ -1,7 +1,7 @@
 class Inventory:
     """Клас для обліку товарів на складі супермаркету."""
 
-    def init(self, min_threshold: int = 5):
+    def __init__(self, min_threshold: int = 5):
         self.__stock = {}
         self.__low_stock_alerts = set()
         self._min_threshold = min_threshold

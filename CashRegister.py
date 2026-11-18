@@ -1,7 +1,7 @@
 class CashRegister:
     """Клас, що відповідає за розрахунок покупців."""
 
-    def init(self, register_id: int, cashier=None):
+    def __init__(self, register_id: int, cashier=None):
         self._register_id = register_id
         self.cashier = cashier
         self._queue = []
