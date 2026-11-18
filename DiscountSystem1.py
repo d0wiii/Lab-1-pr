@@ -1,7 +1,7 @@
 class DiscountSystem:
     """Клас для керування програмою лояльності та акціями."""
 
-    def init(self):
+    def __init__(self):
         self.__promo_codes = {"SUMMER2026": 10.0, "WELCOME": 5.0}  # приватний словник промокодів
         self.promotional_categories = {"Молочні продукти", "Фрукти"}
         self.__loyalty_points = {}
