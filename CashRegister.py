@@ -1,41 +1,45 @@
 class CashRegister:
     """Клас, що відповідає за розрахунок покупців."""
 
-    def __init__(self, register_id: int, cashier=None):
-        # 5 властивостей
-        self.register_id = register_id
+    def init(self, register_id: int, cashier=None):
+        self._register_id = register_id
         self.cashier = cashier
-        self.queue = []  # List покупців
-        self.total_money = 0.0
+        self._queue = []
+        self.__total_money = 0.0  # приватна каса
         self.is_open = True
 
+    @property
+    def register_id(self) -> int:
+        return self._register_id
+
+    @property
+    def total_money(self) -> float:
+        return self.__total_money
+
     def add_to_queue(self, customer) -> None:
-        """Додає покупця в чергу."""
-        if self.is_open:  # conditional (if)
-            self.queue.append(customer)
-            print(f"➕ Покупець {getattr(customer, 'name', 'Гість')} встати у чергу до каси №{self.register_id}")
+        if self.is_open:
+            self._queue.append(customer)
+            print(f"➕ Покупець {getattr(customer, 'name', 'Гість')} став у чергу до каси №{self._register_id}")
         else:
-            print(f"⛔️ Каса №{self.register_id} зачинена!")
+            print(f"⛔️ Каса №{self._register_id} зачинена!")
 
     def process_checkout(self) -> dict:
-        """Обслуговує першого покупця в черзі та друкує чек."""
-        if not self.queue:  # conditional (if)
-            print(f"📭 Черга до каси №{self.register_id} порожня.")
+        if not self._queue:
+            print(f"📭 Черга до каси №{self._register_id} порожня.")
             return {}
 
-        customer = self.queue.pop(0)
+        customer = self._queue.pop(0)
         items = getattr(customer, 'cart', [])
-        total_sum = 0.0
+        total_sum = sum(getattr(item, 'price', 0.0) for item in items)
 
-        # Цикл (for) для підрахунку суми
-        for item in items:
-            total_sum += getattr(item, 'price', 0.0)
-
-        # Оплата
+        # Поліморфний виклик customer.pay() — спрацює і для Customer, і для VIPCustomer
         if hasattr(customer, 'pay') and customer.pay(total_sum):
-            self.total_money += total_sum
+            self.__total_money += total_sum
+            if self.cashier and hasattr(self.cashier, 'register_served_customer'):
+                self.cashier.register_served_customer()
+
             receipt = {
-                "register_id": self.register_id,
+                "register_id": self._register_id,
                 "customer": getattr(customer, 'name', 'Гість'),
                 "total": total_sum,
                 "items_count": len(items)
@@ -45,7 +49,3 @@ class CashRegister:
         else:
             print(f"❌ Транзакція скасована для {getattr(customer, 'name', 'Гість')}")
             return {}
-
-if __name__ == "__main__":
-    reg = CashRegister(register_id=1)
-    print(f"Каса №{reg.register_id} готова до роботи.")
