@@ -134,7 +134,7 @@ def run_simulation():
         print("\n Кошик порожній. Покупець пішов додому без покупок.")
         return
 
-   
+    # 5. Застосовуємо систему знижок (DiscountSystem)
     discount_system = DiscountSystem()
     current_total = cart.calculate_total()
     print(f"\nСума в кошику до знижки: {current_total:.2f} грн")
