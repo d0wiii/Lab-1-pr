@@ -10,7 +10,7 @@ class Cashier(Person):
 
     def __init__(self, cashier_id: int, name: str, scan_speed: float,
                  shift_hours: tuple[int, int], output: IOutputHandler):
-        super().init(person_id=cashier_id, name=name)
+        super().__init__(person_id=cashier_id, name=name)
         if scan_speed <= 0:
             raise ValueError("Швидкість сканування має бути більшою за 0!")
         self.__scan_speed = scan_speed
