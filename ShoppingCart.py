@@ -1,45 +1,41 @@
-class ShoppingCart:
-    """Клас, що відповідає за кошик або візок у супермаркеті."""
+import logging
+from interfaces import IOutputHandler
 
-    def init(self, capacity: int = 20):
-        self.capacity = capacity
-        self.items = []  
-        self.item_counts = {}  
-        self.is_full = False
+logger = logging.getLogger("SupermarketLogger")
+
+
+class ShoppingCart:
+    """Клас, що відповідає за кошик у супермаркеті."""
+
+    def __init__(self, output: IOutputHandler, capacity: int = 20):
+        self._capacity = capacity
+        self.__items = []
+        self.__item_counts = {}
+        self._is_full = False
+        self._output = output  # Dependency Injection
+
+    @property
+    def items(self) -> list:
+        return self.__items
 
     def add_item(self, product) -> bool:
-        """Додає товар у кошик."""
-        if len(self.items) >= self.capacity:  
-            self.is_full = True
-            print("⚠️ Кошик переповнений!")
+        if len(self.__items) >= self._capacity:
+            self._is_full = True
+            self._output.write("⚠️ Кошик переповнений!")
+            logger.warning("Спроба додати товар у переповнений кошик")
             return False
 
-        self.items.append(product)
+        self.__items.append(product)
         product_name = getattr(product, 'name', 'Товар')
-        
-        # Оновлюємо словник кількості товарів
-        if product_name in self.item_counts:
-            self.item_counts[product_name] += 1
-        else:
-            self.item_counts[product_name] = 1
-
-        print(f"🛒 Додано в кошик: {product_name}")
+        self.__item_counts[product_name] = self.__item_counts.get(product_name, 0) + 1
+        self._output.write(f"🛒 Додано в кошик: {product_name}")
         return True
 
     def calculate_total(self) -> float:
-        """Обчислює загальну вартість товарів у кошику."""
-        total = 0.0
-        for item in self.items:
-            total += getattr(item, 'price', 0.0)
-        return total
+        return sum(getattr(item, 'price', 0.0) for item in self.__items)
 
     def clear(self) -> None:
-        self.items.clear()
-        self.item_counts.clear()
-        self.is_full = False
-        print("🗑 Кошик очищено.")
-
-
-if name == "main":
-    cart = ShoppingCart(capacity=5)
-    print("Кошик створено з місткістю:", cart.capacity)
+        self.__items.clear()
+        self.__item_counts.clear()
+        self._is_full = False
+        self._output.write("🗑 Кошик очищено.")
