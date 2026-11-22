@@ -15,3 +15,14 @@ class IPayable(ABC):
     @abstractmethod
     def pay(self, amount: float) -> bool:
         pass
+
+class ICustomerStorage(ABC):
+    """Інтерфейс для збереження та зчитування профілів покупців."""
+
+    @abstractmethod
+    def get_customer_data(self, name: str) -> dict | None:
+        pass
+
+    @abstractmethod
+    def save_customer_data(self, name: str, is_vip: bool, budget: float) -> None:
+        pass

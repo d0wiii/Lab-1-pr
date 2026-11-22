@@ -1,5 +1,5 @@
 from logger_config import setup_logger
-from output_handlers import FileOutputHandler
+from output_handlers import FileOutputHandler, FileCustomerStorage
 from Cashier import Cashier
 from CashRegister import CashRegister
 from customer import Customer, VIPCustomer
@@ -11,9 +11,9 @@ from SupermarketSimulation import SupermarketSimulation
 
 
 def run_simulation():
-    # 1. Ініціалізуємо логер та обробник виведення у файл (Dependency Injection)
     logger = setup_logger("supermarket.log")
     file_output = FileOutputHandler("simulation_report.txt")
+    customer_storage = FileCustomerStorage("customers_db.json")
     logger.info("Ініціалізація симуляції супермаркету")
 
     catalog = {
@@ -36,13 +36,25 @@ def run_simulation():
         for product in category_products:
             inventory.add_product_stock(product, quantity=50)
 
-    customer_name = input("Введіть ім'я покупця: ") or "Олексій"
-    is_vip = input("Це VIP-покупець із кешбеком? (так/ні): ").strip().lower() == "так"
+    customer_name = (input("Введіть ім'я покупця: ") or "Олексій").strip()
+    saved_profile = customer_storage.get_customer_data(customer_name)
+
+    if saved_profile is not None:
+        is_vip = saved_profile["is_vip"]
+        budget = saved_profile["budget"]
+        status_text = "VIP-покупець 👑" if is_vip else "звичайний покупець"
+        print(f"🔄 З поверненням, {customer_name}! Система впізнала вас ({status_text}, баланс: {budget:.2f} грн).")
+        logger.info(f"Завантажено профіль покупця '{customer_name}' (is_vip={is_vip}, budget={budget})")
+    else:
+        is_vip = input("Новий клієнт! Це VIP-покупець із кешбеком? (так/ні): ").strip().lower() == "так"
+        budget = 500.0
+        customer_storage.save_customer_data(customer_name, is_vip, budget)
+        logger.info(f"Створено новий профіль покупця '{customer_name}' (is_vip={is_vip})")
 
     if is_vip:
-        customer = VIPCustomer(1, customer_name, 500.0, [], {"Фрукти", "Випічка"}, output=file_output, cashback_percent=5.0)
+        customer = VIPCustomer(1, customer_name, budget, [], {"Фрукти", "Випічка"}, output=file_output, cashback_percent=5.0)
     else:
-        customer = Customer(1, customer_name, 500.0, [], {"Фрукти", "Випічка"}, output=file_output)
+        customer = Customer(1, customer_name, budget, [], {"Фрукти", "Випічка"}, output=file_output)
 
     cart = ShoppingCart(output=file_output, capacity=20)
     file_output.write(f"Вітаємо! {customer.get_role_info()}")
@@ -101,10 +113,13 @@ def run_simulation():
     register.add_to_queue(customer)
     simulation.run_simulation_step(current_hour=10)
 
+    # Оновлюємо баланс покупця у файлі бази даних після покупки
+    customer_storage.save_customer_data(customer.name, is_vip, customer.budget)
+
     discount_system.add_loyalty_points(customer.person_id, discounted_total)
     simulation.print_summary()
 
-    print("\n✅ Роботу завершено! Результати записано у 'simulation_report.txt', а логи — у 'supermarket.log'.")
+    print("\n✅ Роботу завершено! Результати записано у 'simulation_report.txt', базу клієнтів — у 'customers_db.json', логи — у 'supermarket.log'.")
 
 
 if __name__ == "__main__":
