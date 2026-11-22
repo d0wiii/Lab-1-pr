@@ -79,7 +79,22 @@ class TestSupermarketOOP(unittest.TestCase):
         ds = DiscountSystem(output=self.mock_output)
         new_total = ds.apply_promo_code("SUMMER2026", 200.0)
         self.assertEqual(new_total, 180.0)
+    def test_customer_storage_remembers_vip(self):
+        """Перевірка збереження та розпізнавання VIP-статусу покупця."""
+        from output_handlers import MemoryCustomerStorage
+        storage = MemoryCustomerStorage()
 
+        # Спочатку покупця немає в базі
+        self.assertIsNone(storage.get_customer_data("Влад"))
+
+        # Зберігаємо як VIP
+        storage.save_customer_data("Влад", is_vip=True, budget=500.0)
+
+        # Повторний вхід (навіть у нижньому регістрі)
+        profile = storage.get_customer_data("влад")
+        self.assertIsNotNone(profile)
+        self.assertTrue(profile["is_vip"])
+        self.assertEqual(profile["budget"], 500.0)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

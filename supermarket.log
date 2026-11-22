@@ -1,0 +1,8 @@
+2026-11-22 12:29:59 | INFO     | main:run_simulation | Ініціалізація симуляції супермаркету
+2026-11-22 12:29:59 | DEBUG    | Inventory:add_product_stock | Поповнено склад: Яблуко +50 шт.
+2026-11-22 12:29:59 | DEBUG    | Inventory:add_product_stock | Поповнено склад: Банан +50 шт.
+2026-11-22 12:29:59 | DEBUG    | Inventory:add_product_stock | Поповнено склад: Хліб +50 шт.
+2026-11-22 12:29:59 | DEBUG    | Inventory:add_product_stock | Поповнено склад: Булочка +50 шт.
+2026-11-22 12:29:59 | DEBUG    | Inventory:add_product_stock | Поповнено склад: Pepsi +50 шт.
+2026-11-22 12:29:59 | DEBUG    | Inventory:add_product_stock | Поповнено склад: Вишневий сік +50 шт.
+2026-11-22 12:30:00 | INFO     | main:run_simulation | Завантажено профіль покупця 'влад' (is_vip=True, budget=500.26)

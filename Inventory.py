@@ -3,7 +3,6 @@ from interfaces import IOutputHandler
 
 logger = logging.getLogger("SupermarketLogger")
 
-
 class Inventory:
     """Клас для обліку товарів на складі супермаркету."""
 
