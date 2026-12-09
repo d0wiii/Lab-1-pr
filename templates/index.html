@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Супермаркет «Сільпо» — Симуляція ООП</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 20px;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+        h2, h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        .product-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .product-item:last-child {
+            border-bottom: none;
+        }
+        .badge-vip {
+            background: #f1c40f;
+            color: #000;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 0.85em;
+        }
+        .badge-expiry {
+            font-size: 0.8em;
+            color: #7f8c8d;
+        }
+        button {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        button:hover {
+            background: #219150;
+        }
+        button.btn-blue { background: #2980b9; }
+        button.btn-blue:hover { background: #2471a3; }
+        button.btn-orange { background: #e67e22; }
+        button.btn-orange:hover { background: #d35400; }
+        button:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+        input[type="text"] {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            width: 180px;
+        }
+        .terminal-box {
+            background: #1e272e;
+            color: #d2dae2;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: Consolas, monospace;
+            font-size: 0.9em;
+            max-height: 320px;
+            overflow-y: auto;
+            line-height: 1.5;
+        }
+        .terminal-line {
+            margin-bottom: 4px;
+            border-bottom: 1px solid #2f3640;
+            padding-bottom: 3px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div>
+            <h1 style="margin:0; font-size: 1.5em;">🛒 Супермаркет «Сільпо» (Web UI)</h1>
+            <small>Касир на зміні: {{ cashier.name }} | Каса №{{ register.register_id }} (Виторг: {{ "%.2f"|format(register.total_money) }} грн)</small>
+        </div>
+        <form action="/reset_catalog" method="POST">
+            <button type="submit" class="btn-orange">🔄 Скинути ціни товарів</button>
+        </form>
+    </header>
+
+    <!-- Блок авторизації покупця -->
+    <div class="card">
+        <form action="/login" method="POST" style="display: flex; gap: 15px; align-items: center; flex-wrap: wrap;">
+            <strong>👤 Покупець:</strong>
+            <input type="text" name="customer_name" placeholder="Введіть ім'я (напр. Влад)" required>
+            <label>
+                <input type="checkbox" name="is_vip"> VIP-статус (5% кешбек, для нових)
+            </label>
+            <button type="submit" class="btn-blue">Увійти / Змінити покупця</button>
+
+            {% if customer %}
+                <span style="margin-left: auto;">
+                    Активний: <strong>{{ customer.name }}</strong>
+                    {% if is_vip %}<span class="badge-vip">👑 VIP</span>{% endif %}
+                    | Баланс: <strong>{{ "%.2f"|format(customer.budget) }} грн</strong>
+                </span>
+            {% endif %}
+        </form>
+    </div>
+
+    <div class="grid">
+        <!-- Ліва колонка: Каталог товарів -->
+        <div>
+            <div class="card">
+                <h2>📦 Вітрина товарів</h2>
+                {% for category, products in catalog.items() %}
+                    <h3>{{ category }}</h3>
+                    {% for prod in products %}
+                        <div class="product-item">
+                            <div>
+                                <strong>{{ prod.name }}</strong> — <span>{{ "%.2f"|format(prod.price) }} грн</span>
+                                {% if prod.days_until_expiry is defined %}
+                                    <div class="badge-expiry">⏳ Термін придатності: {{ prod.days_until_expiry }} дн.</div>
+                                {% endif %}
+                            </div>
+                            <form action="/add_to_cart" method="POST">
+                                <input type="hidden" name="barcode" value="{{ prod.barcode }}">
+                                <button type="submit" {% if not customer %}disabled{% endif %}>+ У кошик</button>
+                            </form>
+                        </div>
+                    {% endfor %}
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Права колонка: Кошик, Каса та Лог подій -->
+        <div>
+            <div class="card">
+                <h2>🛍️ Кошик покупця</h2>
+                {% if cart.items %}
+                    <ul>
+                        {% for item in cart.items %}
+                            <li>{{ item.name }} — {{ "%.2f"|format(item.price) }} грн</li>
+                        {% endfor %}
+                    </ul>
+                    <p><strong>Разом до сплати: {{ "%.2f"|format(cart.calculate_total()) }} грн</strong></p>
+
+                    <!-- Промокод -->
+                    <form action="/apply_promo" method="POST" style="margin-bottom: 15px; display: flex; gap: 8px;">
+                        <input type="text" name="promo_code" placeholder="Промокод (SUMMER2026)" {% if promo_applied %}disabled{% endif %}>
+                        <button type="submit" class="btn-blue" {% if promo_applied %}disabled{% endif %}>Застосувати</button>
+                    </form>
+
+                    <!-- Оплата -->
+                    <form action="/checkout" method="POST">
+                        <button type="submit" style="width: 100%; font-size: 1.05em;">💳 Оплатити на касі</button>
+                    </form>
+                {% else %}
+                    <p style="color: #7f8c8d;">Кошик порожній. Оберіть покупця та додайте товари зліва.</p>
+                {% endif %}
+            </div>
+
+            <!-- Вивід з WebOutputHandler -->
+            <div class="card">
+                <h2>🧾 Чек та події симуляції (WebOutputHandler)</h2>
+                <div class="terminal-box">
+                    {% if logs %}
+                        {% for line in logs %}
+                            <div class="terminal-line">{{ line }}</div>
+                        {% endfor %}
+                    {% else %}
+                        <div style="color: #808e9b;">Очікування дій покупця...</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
